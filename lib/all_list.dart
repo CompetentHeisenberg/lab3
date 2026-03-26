@@ -60,14 +60,10 @@ class _DooitScreenState extends State<DooitScreen> {
         children: [
           Row(
             children: [
-              Container(
+              SvgPicture.asset(
+                'assets/logo.svg',
                 width: 28,
                 height: 28,
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.black, width: 2),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: const Icon(Icons.check, size: 20, color: Colors.black),
               ),
               const SizedBox(width: 12),
               const Text(
@@ -114,13 +110,16 @@ class _DooitScreenState extends State<DooitScreen> {
     final isSelected = _selectedTabIndex == index;
 
     return Expanded(
+      flex: isSelected ? 5 : 4,
       child: GestureDetector(
         onTap: () {
           setState(() {
             _selectedTabIndex = index;
           });
         },
-        child: Container(
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeInOut,
           decoration: BoxDecoration(
             color: isSelected ? Colors.black : Colors.transparent,
             borderRadius: BorderRadius.circular(12),
@@ -130,7 +129,7 @@ class _DooitScreenState extends State<DooitScreen> {
             title,
             style: TextStyle(
               color: isSelected ? Colors.white : Colors.grey[500],
-              fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
+              fontWeight: isSelected ? FontWeight.w500 : FontWeight.w500,
               fontSize: 15,
             ),
           ),

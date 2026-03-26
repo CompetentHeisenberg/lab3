@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 void main() {
   runApp(const DooitApp());
@@ -16,7 +17,7 @@ class DooitApp extends StatelessWidget {
         scaffoldBackgroundColor: Colors.white,
         fontFamily: 'Graphik',
       ),
-      home: const DooListScreen(),
+      home: const HomeScreen(),
     );
   }
 }
@@ -64,6 +65,7 @@ class TodoItem {
   final String date;
   final Color bgColor;
   final bool hasBorder;
+  final List<String>? subTasks;
 
   TodoItem({
     required this.title,
@@ -71,17 +73,18 @@ class TodoItem {
     required this.date,
     required this.bgColor,
     this.hasBorder = false,
+    this.subTasks,
   });
 }
 
-class DooListScreen extends StatefulWidget {
-  const DooListScreen({Key? key}) : super(key: key);
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({Key? key}) : super(key: key);
 
   @override
-  State<DooListScreen> createState() => _DooListScreenState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _DooListScreenState extends State<DooListScreen> {
+class _HomeScreenState extends State<HomeScreen> {
   int _selectedTabIndex = 0;
 
   final List<TodoItem> _todoItems = [
@@ -106,6 +109,27 @@ class _DooListScreenState extends State<DooListScreen> {
     ),
   ];
 
+  final List<TodoItem> _pinnedItems = [
+    TodoItem(
+      title: "Daily To-do's",
+      category: "Work",
+      date: "13-05-2022",
+      bgColor: const Color(0xFFFFF4E6),
+    ),
+    TodoItem(
+      title: "Self-care List",
+      category: "Personal",
+      date: "13-05-2022",
+      bgColor: const Color(0xFFE6B8B3),
+      subTasks: [
+        "Stay hydrated",
+        "Learn something new and useful",
+        "Laugh more",
+        "Make a meal at home",
+      ],
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -113,51 +137,54 @@ class _DooListScreenState extends State<DooListScreen> {
         child: Column(
           children: [
             const SizedBox(height: 16),
-            _buildAppBar(),
+            _buildCustomAppBar(),
             const SizedBox(height: 24),
             _buildSegmentedControl(),
             const SizedBox(height: 16),
             Expanded(
               child: _selectedTabIndex == 0
-                  ? _buildTodoList()
-                  : _buildEmptyPinnedState(),
+                  ? _buildListView(_todoItems)
+                  : _pinnedItems.isEmpty
+                  ? _buildEmptyPinnedState()
+                  : _buildListView(_pinnedItems),
             ),
           ],
         ),
       ),
-      floatingActionButton: _selectedTabIndex == 0
-          ? FloatingActionButton(
+      floatingActionButton: FloatingActionButton(
         onPressed: () {},
         backgroundColor: Colors.black,
         child: const Icon(Icons.add, color: Colors.white, size: 28),
-      )
-          : null,
+      ),
     );
   }
 
-  Widget _buildAppBar() {
+  Widget _buildCustomAppBar() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
+      padding: const EdgeInsets.symmetric(horizontal: 24.0),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Row(
             children: [
-              Container(
+              SvgPicture.asset(
+                'assets/logo.svg',
                 width: 28,
                 height: 28,
-                decoration: BoxDecoration(
-                  border: Border.all(width: 2),
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                child: const Icon(Icons.check, size: 20),
               ),
               const SizedBox(width: 12),
-              const Text('Dooit', style: AppTextStyles.logo),
+              const Text(
+                'Dooit',
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.black,
+                ),
+              ),
             ],
           ),
           IconButton(
-            icon: const Icon(Icons.search, size: 28),
+            icon: const Icon(Icons.search, size: 28, color: Colors.black),
             onPressed: () {},
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
@@ -190,13 +217,16 @@ class _DooListScreenState extends State<DooListScreen> {
     final isSelected = _selectedTabIndex == index;
 
     return Expanded(
+      flex: isSelected ? 5 : 4,
       child: GestureDetector(
         onTap: () {
           setState(() {
             _selectedTabIndex = index;
           });
         },
-        child: Container(
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeInOut,
           decoration: BoxDecoration(
             color: isSelected ? Colors.black : Colors.transparent,
             borderRadius: BorderRadius.circular(12),
@@ -208,7 +238,7 @@ class _DooListScreenState extends State<DooListScreen> {
               fontFamily: 'Graphik',
               fontSize: 15,
               fontWeight: FontWeight.w600,
-              color: isSelected ? Colors.white : Colors.grey,
+              color: isSelected ? Colors.white : Colors.grey[500],
             ),
           ),
         ),
@@ -216,46 +246,72 @@ class _DooListScreenState extends State<DooListScreen> {
     );
   }
 
-  Widget _buildTodoList() {
+  Widget _buildListView(List<TodoItem> items) {
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 80),
-      itemCount: _todoItems.length,
+      itemCount: items.length,
       itemBuilder: (context, index) {
-        final item = _todoItems[index];
+        return _buildTodoCard(items[index]);
+      },
+    );
+  }
 
-        return Container(
-          margin: const EdgeInsets.only(bottom: 16),
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-          decoration: BoxDecoration(
-            color: item.bgColor,
-            borderRadius: BorderRadius.circular(16),
-            border: item.hasBorder ? Border.all(width: 1.5) : null,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(item.title, style: AppTextStyles.title),
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: Colors.black,
-                      borderRadius: BorderRadius.circular(6),
+  Widget _buildTodoCard(TodoItem item) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      decoration: BoxDecoration(
+        color: item.bgColor,
+        borderRadius: BorderRadius.circular(16),
+        border: item.hasBorder ? Border.all(width: 1.5) : null,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(item.title, style: AppTextStyles.title),
+          if (item.subTasks != null && item.subTasks!.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            ...item.subTasks!.map(
+                  (task) => Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 16,
+                      height: 16,
+                      decoration: BoxDecoration(
+                        border: Border.all(width: 1.5),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
                     ),
-                    child: Text(item.category, style: AppTextStyles.label),
-                  ),
-                  const SizedBox(width: 16),
-                  const Icon(Icons.calendar_today_outlined, size: 14),
-                  const SizedBox(width: 6),
-                  Text(item.date, style: AppTextStyles.small),
-                ],
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(task, style: AppTextStyles.body),
+                    ),
+                  ],
+                ),
               ),
+            ),
+          ],
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: Colors.black,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(item.category, style: AppTextStyles.label),
+              ),
+              const SizedBox(width: 16),
+              const Icon(Icons.calendar_today_outlined, size: 14),
+              const SizedBox(width: 6),
+              Text(item.date, style: AppTextStyles.small),
             ],
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 

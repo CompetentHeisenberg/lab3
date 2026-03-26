@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 void main() {
   runApp(const DooitApp());
@@ -31,27 +32,22 @@ class OnboardingScreen extends StatelessWidget {
           children: [
             const Spacer(),
             Center(
-              child: Container(
+              child: Transform.translate(
+                offset: const Offset(8, 0),
+              child: SvgPicture.asset(
+                'assets/main_logo.svg',
                 width: 64,
                 height: 64,
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.white, width: 2),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: const Icon(
-                  Icons.check,
-                  color: Colors.white,
-                  size: 40,
-                ),
               ),
             ),
+          ),
             const SizedBox(height: 32),
             const Text(
               'Dooit',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 36,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w600,
                 letterSpacing: 0.5,
               ),
             ),
@@ -85,7 +81,7 @@ class OnboardingScreen extends StatelessWidget {
                     'Continue',
                     style: TextStyle(
                       fontSize: 16,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),

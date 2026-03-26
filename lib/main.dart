@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'all_list.dart';
 import 'completed.dart';
-import 'do_list.dart';
-import 'pinned.dart';
 import 'search.dart';
 import 'written.dart';
+import 'home_pinned_all_list.dart';
+import 'title.dart';
 
 void main() {
   runApp(const DooitApp());
@@ -23,13 +23,12 @@ class DooitApp extends StatelessWidget {
         fontFamily: 'Graphik',
       ),
 
-      //home: const SearchScreen(),
-      //home: const DooitScreen(),
-      //home: const PinnedScreen(),
-       //home: const OnboardingScreen(),
-       //home: const DooListScreen(),
-       //home: const ListDetailScreen(),
-       home: const OnboardingScreen(),
+      //home: const SearchScreen(), /* SearchScreen - search.dart */
+      home: const DooitScreen(), /* DooitScreen - all_list.dart */
+      //home: const HomeScreen(), /* HomeScreen - home_pinned_all_list.dart */
+      //home: const OnboardingScreen(), /* OnBoardingScreen - completed.dart */
+      //home: const ListDetailScreen(), /* ListDetailScreen - written.dart */
+      //home: const CreateTaskScreen(), /* CreateTaskScreen - title.dart */
     );
   }
 }
