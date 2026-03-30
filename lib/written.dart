@@ -83,7 +83,9 @@ class _ListDetailScreenState extends State<ListDetailScreen> {
                 children: [
                   IconButton(
                     icon: const Icon(Icons.arrow_back, size: 28),
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
                   ),
@@ -183,10 +185,10 @@ class _ListDetailScreenState extends State<ListDetailScreen> {
               ),
               const Divider(height: 1),
               const SizedBox(height: 24),
-            Text(
-              'Choose a label',
-              style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600),
-            ),
+              Text(
+                'Choose a label',
+                style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w600),
+              ),
               const SizedBox(height: 16),
               Row(
                 children: [

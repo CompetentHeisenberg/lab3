@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'all_list.dart';
 
 void main() {
   runApp(const DooitApp());
@@ -34,13 +35,13 @@ class OnboardingScreen extends StatelessWidget {
             Center(
               child: Transform.translate(
                 offset: const Offset(8, 0),
-              child: SvgPicture.asset(
-                'assets/main_logo.svg',
-                width: 64,
-                height: 64,
+                child: SvgPicture.asset(
+                  'assets/main_logo.svg',
+                  width: 64,
+                  height: 64,
+                ),
               ),
             ),
-          ),
             const SizedBox(height: 32),
             const Text(
               'Dooit',
@@ -68,7 +69,14 @@ class OnboardingScreen extends StatelessWidget {
                 width: 220,
                 height: 56,
                 child: ElevatedButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const DooitScreen(),
+                      ),
+                    );
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
                     foregroundColor: Colors.black,

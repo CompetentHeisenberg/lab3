@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'search.dart';
+import 'written.dart';
+import 'settings.dart';
+import 'profile.dart';
 
 void main() {
   runApp(const DooitApp());
@@ -30,7 +34,8 @@ class DooitScreen extends StatefulWidget {
 }
 
 class _DooitScreenState extends State<DooitScreen> {
-  int _selectedTabIndex = 1;
+  int _selectedTabIndex = 0;
+  int _currentBottomTab = 1;
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +53,62 @@ class _DooitScreenState extends State<DooitScreen> {
             const SizedBox(height: 40),
           ],
         ),
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentBottomTab,
+        onTap: (index) {
+          if (index == 0) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const SettingsScreen(),
+              ),
+            ).then((_) {
+              setState(() {
+                _currentBottomTab = 1;
+              });
+            });
+          } else if (index == 2) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ProfileScreen(),
+              ),
+            ).then((_) {
+              setState(() {
+                _currentBottomTab = 1;
+              });
+            });
+          } else {
+            setState(() {
+              _currentBottomTab = index;
+            });
+          }
+        },
+        backgroundColor: Colors.white,
+        elevation: 0,
+        selectedItemColor: Colors.black,
+        unselectedItemColor: Colors.grey[400],
+        showSelectedLabels: false,
+        showUnselectedLabels: false,
+        type: BottomNavigationBarType.fixed,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.settings_outlined, size: 28),
+            activeIcon: Icon(Icons.settings, size: 28),
+            label: 'Settings',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined, size: 32),
+            activeIcon: Icon(Icons.home, size: 32),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline, size: 28),
+            activeIcon: Icon(Icons.person, size: 28),
+            label: 'Profile',
+          ),
+        ],
       ),
     );
   }
@@ -78,7 +139,14 @@ class _DooitScreenState extends State<DooitScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.search, size: 28, color: Colors.black),
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const SearchScreen(),
+                ),
+              );
+            },
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
           ),
@@ -163,7 +231,14 @@ class _DooitScreenState extends State<DooitScreen> {
           ),
           const SizedBox(height: 24),
           ElevatedButton.icon(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const ListDetailScreen(),
+                ),
+              );
+            },
             icon: const Icon(Icons.add, color: Colors.white, size: 18),
             label: const Text(
               'New List',
