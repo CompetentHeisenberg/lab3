@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'all_list.dart';
-import 'profile.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({Key? key}) : super(key: key);
@@ -79,20 +77,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         currentIndex: _currentBottomTab,
         onTap: (index) {
           if (index == 1) {
-            Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const DooitScreen(),
-              ),
-                  (route) => false,
-            );
+            Navigator.pushNamedAndRemoveUntil(context, '/all_list', (route) => false);
           } else if (index == 2) {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const ProfileScreen(),
-              ),
-            );
+            Navigator.pushReplacementNamed(context, '/profile');
           } else {
             setState(() {
               _currentBottomTab = index;
@@ -135,13 +122,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           IconButton(
             icon: const Icon(Icons.arrow_back, size: 28, color: Colors.black),
             onPressed: () {
-              Navigator.pushAndRemoveUntil(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const DooitScreen(),
-                ),
-                    (route) => false,
-              );
+              Navigator.pushNamedAndRemoveUntil(context, '/all_list', (route) => false);
             },
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),

@@ -1,25 +1,5 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const DooitApp());
-}
-
-class DooitApp extends StatelessWidget {
-  const DooitApp({Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        scaffoldBackgroundColor: Colors.white,
-        fontFamily: 'Graphik',
-      ),
-      home: const SearchScreen(),
-    );
-  }
-}
-
 class TodoItem {
   final String title;
   final String category;
@@ -160,18 +140,15 @@ class _SearchScreenState extends State<SearchScreen> {
               controller: _searchController,
               decoration: InputDecoration(
                 hintText: 'Search...',
-                prefixIcon:
-                const Icon(Icons.search, color: Colors.black87),
+                prefixIcon: const Icon(Icons.search, color: Colors.black87),
                 suffixIcon: IconButton(
-                  icon: const Icon(Icons.cancel,
-                      color: Colors.grey, size: 20),
+                  icon: const Icon(Icons.cancel, color: Colors.grey, size: 20),
                   onPressed: () {
                     _searchController.clear();
                   },
                 ),
                 border: InputBorder.none,
-                contentPadding:
-                const EdgeInsets.symmetric(vertical: 14),
+                contentPadding: const EdgeInsets.symmetric(vertical: 14),
               ),
               style: const TextStyle(
                 fontFamily: 'Graphik',
@@ -215,8 +192,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget _buildTodoCard(TodoItem item) {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
-      padding:
-      const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
       decoration: BoxDecoration(
         color: item.bgColor,
         borderRadius: BorderRadius.circular(16),
@@ -229,8 +205,7 @@ class _SearchScreenState extends State<SearchScreen> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: Colors.black,
                   borderRadius: BorderRadius.circular(6),

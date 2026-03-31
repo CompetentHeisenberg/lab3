@@ -1,25 +1,5 @@
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(const DooitApp());
-}
-
-class DooitApp extends StatelessWidget {
-  const DooitApp({Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        scaffoldBackgroundColor: Colors.white,
-        fontFamily: 'Graphik',
-      ),
-      home: const ListDetailScreen(),
-    );
-  }
-}
-
 class AppTextStyles {
   static const title = TextStyle(
     fontFamily: 'Graphik',

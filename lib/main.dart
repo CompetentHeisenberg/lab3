@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
 import 'all_list.dart';
-import 'completed.dart';
 import 'search.dart';
 import 'written.dart';
 import 'settings.dart';
 import 'profile.dart';
+import 'completed.dart';
 
 void main() {
   runApp(const DooitApp());
@@ -18,17 +18,24 @@ class DooitApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      title: 'Dooit',
       theme: ThemeData(
         scaffoldBackgroundColor: Colors.white,
         fontFamily: 'Graphik',
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
+        useMaterial3: true,
       ),
 
-      //home: const SearchScreen(), /* SearchScreen - search.dart */
-      //home: const DooitScreen(), /* DooitScreen - all_list.dart */
-      //home: const SettingsScreen(), /* HomeScreen - settings.dart */
-      home: const OnboardingScreen(), /* OnBoardingScreen - completed.dart */
-      //home: const ListDetailScreen(), /* ListDetailScreen - written.dart */
-      //home: const ProfileScreen(), /* CreateTaskScreen - profile.dart */
+      initialRoute: '/',
+
+      routes: {
+        '/': (context) => const OnboardingScreen(),
+        '/all_list': (context) => const DooitScreen(),
+        '/search': (context) => const SearchScreen(),
+        '/newList': (context) => const ListDetailScreen(),
+        '/settings': (context) => const SettingsScreen(),
+        '/profile': (context) => const ProfileScreen(),
+      },
     );
   }
 }

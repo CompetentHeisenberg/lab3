@@ -70,12 +70,7 @@ class OnboardingScreen extends StatelessWidget {
                 height: 56,
                 child: ElevatedButton(
                   onPressed: () {
-                    Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const DooitScreen(),
-                      ),
-                    );
+                    Navigator.pushNamed(context, "/all_list");
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,

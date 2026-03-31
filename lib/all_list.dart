@@ -1,30 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'search.dart';
-import 'written.dart';
-import 'settings.dart';
-import 'profile.dart';
-
-void main() {
-  runApp(const DooitApp());
-}
-
-class DooitApp extends StatelessWidget {
-  const DooitApp({Key? key}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Dooit UI',
-      theme: ThemeData(
-        scaffoldBackgroundColor: Colors.white,
-        fontFamily: 'Graphik',
-      ),
-      home: const DooitScreen(),
-    );
-  }
-}
 
 class DooitScreen extends StatefulWidget {
   const DooitScreen({Key? key}) : super(key: key);
@@ -58,23 +33,13 @@ class _DooitScreenState extends State<DooitScreen> {
         currentIndex: _currentBottomTab,
         onTap: (index) {
           if (index == 0) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const SettingsScreen(),
-              ),
-            ).then((_) {
+            Navigator.pushNamed(context, '/settings').then((_) {
               setState(() {
                 _currentBottomTab = 1;
               });
             });
           } else if (index == 2) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const ProfileScreen(),
-              ),
-            ).then((_) {
+            Navigator.pushNamed(context, '/profile').then((_) {
               setState(() {
                 _currentBottomTab = 1;
               });
@@ -140,12 +105,7 @@ class _DooitScreenState extends State<DooitScreen> {
           IconButton(
             icon: const Icon(Icons.search, size: 28, color: Colors.black),
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const SearchScreen(),
-                ),
-              );
+              Navigator.pushNamed(context, '/search');
             },
             padding: EdgeInsets.zero,
             constraints: const BoxConstraints(),
@@ -232,12 +192,7 @@ class _DooitScreenState extends State<DooitScreen> {
           const SizedBox(height: 24),
           ElevatedButton.icon(
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const ListDetailScreen(),
-                ),
-              );
+              Navigator.pushNamed(context, '/newList');
             },
             icon: const Icon(Icons.add, color: Colors.white, size: 18),
             label: const Text(
